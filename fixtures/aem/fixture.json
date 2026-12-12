@@ -16,8 +16,22 @@
     }
   ],
   "project": {
+    "core/pom.xml": "<project><artifactId>aem-guides-wknd.core</artifactId></project>\n",
+    "pom.xml": "<project><groupId>com.adobe.aem.guides</groupId><dependencies><dependency><groupId>com.adobe.aem</groupId><artifactId>aem-sdk-api</artifactId></dependency></dependencies></project>\n",
+    "ui.apps/pom.xml": "<project><artifactId>aem-guides-wknd.ui.apps</artifactId></project>\n",
     "ui.apps/src/main/content/jcr_root/apps/wknd/components/hero/.content.xml": "<jcr:root jcr:primaryType=\"cq:Component\" componentGroup=\"WKND\"/>\n",
     "ui.apps/src/main/content/jcr_root/apps/wknd/components/hero/_cq_dialog/.content.xml": "<jcr:root jcr:primaryType=\"nt:unstructured\"/>\n",
-    "ui.frontend/src/main/webpack/resources/images/.keep": ""
+    "ui.apps/src/main/content/jcr_root/apps/wknd/components/hero/hero.html": "<div class=\"cmp-hero\" data-sly-use.hero=\"com.adobe.aem.guides.wknd.core.models.Hero\">\n  <h1 class=\"cmp-hero__title\">${hero.title}</h1>\n</div>\n",
+    "ui.apps/src/main/content/jcr_root/apps/wknd/components/page/body.html": "<div class=\"root responsivegrid\" data-sly-resource=\"root\"></div>\n",
+    "ui.apps/src/main/content/jcr_root/apps/wknd/components/teaser/teaser.html": "<div class=\"cmp-teaser\">${properties.jcr:title}</div>\n",
+    "ui.frontend/package.json": "{ \"name\": \"aem-guides-wknd.ui.frontend\", \"private\": true }\n",
+    "ui.frontend/src/main/webpack/resources/images/.keep": "",
+    "ui.frontend/src/main/webpack/site/_variables.scss": "$brand: #6366f1;\n"
+  },
+  "production": {
+    "ui.apps/target/classes/jcr_root/apps/wknd/components/hero/hero.html": "<div class=\"cmp-hero\"><h1 class=\"cmp-hero__title\">${hero.title}</h1></div>\n"
+  },
+  "rendered": {
+    "index.html": "<body><!-- aotus-aem: /apps/wknd/components/hero/hero.html --><div class=\"cmp-hero\"><h1 id=\"title\" class=\"cmp-hero__title\">Adventures</h1></div><!-- aotus-aem: /apps/wknd/components/teaser/teaser.html --><div id=\"teaser\" class=\"cmp-teaser\">Skiing</div></body>\n"
   }
 }

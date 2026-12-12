@@ -1,0 +1,133 @@
+{
+  "id": "aem",
+  "name": "Adobe Experience Manager (HTL)",
+  "version": "1.0.0",
+  "tier": 3,
+  "beats": [
+    "html-tailwind"
+  ],
+  "description": "AEM as a Cloud Service and 6.5 projects from the Maven archetype (HTL components in ui.apps).",
+  "detect": {
+    "files": [
+      "ui.apps/pom.xml",
+      "ui.apps/src/main/content/jcr_root/apps/**/*.html",
+      "ui.frontend/package.json",
+      "core/pom.xml",
+      "dispatcher/**"
+    ],
+    "requireFiles": [
+      "ui.apps/**"
+    ],
+    "contains": [
+      {
+        "file": "pom.xml",
+        "text": "com.adobe.aem"
+      }
+    ],
+    "weights": {
+      "file": 0.2,
+      "content": 0.4
+    },
+    "threshold": 0.6
+  },
+  "devServer": {
+    "command": "java -jar aem-sdk-quickstart.jar -r author,dev -p 4502 -nofork",
+    "url": "http://localhost:4502",
+    "ready": "/libs/granite/core/content/login.html",
+    "timeoutSec": 900,
+    "alternatives": [
+      {
+        "when": "crx-quickstart/bin/start",
+        "command": "crx-quickstart/bin/start",
+        "url": "http://localhost:4502"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "kind": "template-comments",
+      "marker": "htl-sling"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "ui.apps/src/main/content/jcr_root/apps/*/components/**/*.html"
+    ],
+    "exclude": [
+      "**/_cq_dialog/**",
+      "**/_cq_editConfig.xml"
+    ],
+    "kind": "aem-component"
+  },
+  "styling": [
+    {
+      "glob": "*.html",
+      "kind": "template-class"
+    },
+    {
+      "glob": "*.scss",
+      "kind": "scss"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "scss-vars",
+      "path": "ui.frontend/src/main/webpack/site/_variables.scss"
+    }
+  ],
+  "helpers": [
+    {
+      "id": "aem-aotus-source",
+      "description": "Sling component filter that writes <!-- aotus-aem: /apps/... --> before each component, so clicks open the HTL file.",
+      "files": [
+        "AotusSourceHtlFilter.java"
+      ],
+      "install": "sling-filter",
+      "devGuard": "the \"dev\" run mode (its OSGi config exists only in config.author.dev)"
+    }
+  ],
+  "stripCheck": {
+    "build": [
+      "mvn -q clean package -PautoInstallPackage -DskipTests"
+    ],
+    "outputGlobs": [
+      "ui.apps/target/**/*.html",
+      "all/target/**/*.zip",
+      "dispatcher/**/*.any"
+    ]
+  },
+  "promote": {
+    "routeFile": "components/{kebab}-page/{kebab}-page.html",
+    "indexFile": "components/page/body.html",
+    "componentFile": "components/{kebab}/{kebab}.html",
+    "assetDir": "clientlibs/clientlib-mc-assets/resources/images/",
+    "assetUrl": "/etc.clientlibs/{theme}/clientlibs/clientlib-mc-assets/resources/images/",
+    "fontDir": "clientlibs/clientlib-mc-assets/resources/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "clientlibs/clientlib-mc-assets/css/fonts.css",
+    "motion": "css",
+    "rules": "Paths are relative to the app folder (ui.apps/src/main/content/jcr_root/apps/<site>). A component is a folder with .content.xml (jcr:primaryType cq:Component, componentGroup), the HTL file and a _cq_dialog for every author-editable value. Assets and fonts go in a hand-written clientlib-mc-assets (add its .content.xml with allowProxy true and css.txt), never in the clientlibs ui.frontend generates. Screens become a page component or an editable template, not a static file: tell the user to create the page in AEM. Reuse components from components.json."
+  },
+  "readOnly": [
+    {
+      "glob": "**/jcr_root/libs/**",
+      "message": "AEM product code under /libs is never edited; overlay or extend it in /apps."
+    },
+    {
+      "glob": "**/jcr_root/content/**",
+      "message": "Page content is edited in the AEM editor."
+    },
+    {
+      "glob": "**/target/**",
+      "message": "Build output is generated."
+    },
+    {
+      "glob": "ui.frontend/node_modules/**",
+      "message": "Dependencies are never edited."
+    }
+  ],
+  "editRulesFile": "skills/aem-design/SKILL.md"
+}

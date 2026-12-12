@@ -1,0 +1,1 @@
+<project><groupId>com.adobe.aem.guides</groupId><dependencies><dependency><groupId>com.adobe.aem</groupId><artifactId>aem-sdk-api</artifactId></dependency></dependencies></project>

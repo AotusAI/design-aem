@@ -1,0 +1,23 @@
+{
+  "adapter": "aem",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "title",
+          "expect": "ui.apps/src/main/content/jcr_root/apps/wknd/components/hero/hero.html"
+        },
+        {
+          "id": "teaser",
+          "expect": "ui.apps/src/main/content/jcr_root/apps/wknd/components/teaser/teaser.html"
+        }
+      ]
+    }
+  ],
+  "project": {
+    "ui.apps/src/main/content/jcr_root/apps/wknd/components/hero/.content.xml": "<jcr:root jcr:primaryType=\"cq:Component\" componentGroup=\"WKND\"/>\n",
+    "ui.apps/src/main/content/jcr_root/apps/wknd/components/hero/_cq_dialog/.content.xml": "<jcr:root jcr:primaryType=\"nt:unstructured\"/>\n",
+    "ui.frontend/src/main/webpack/resources/images/.keep": ""
+  }
+}

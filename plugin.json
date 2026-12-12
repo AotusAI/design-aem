@@ -1,0 +1,35 @@
+{
+  "name": "design-aem",
+  "version": "1.0.0",
+  "description": "Design Mode adapter for Adobe Experience Manager (HTL): detection, dev server, click to source, edit rules and the production strip check.",
+  "author": {
+    "name": "Aotus"
+  },
+  "license": "MIT",
+  "skills": "skills",
+  "aotus": {
+    "apps": [
+      "ide",
+      "agent",
+      "cli"
+    ],
+    "minVersions": {
+      "ide": "1.3.17",
+      "agent": "1.1.13",
+      "cli": "1.2.10"
+    },
+    "categories": [
+      "Design",
+      "Frameworks"
+    ],
+    "icon": "icon.svg",
+    "designAdapters": [
+      "adapter/aem.json"
+    ]
+  },
+  "homepage": "https://github.com/AotusAI/design-aem",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AotusAI/design-aem.git"
+  }
+}
